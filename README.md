@@ -25,15 +25,11 @@ where for all $t$ in $[0,T]$: $S(t) = (\Omega(t),s(t))$ with $\Omega(t) \subset 
 The library is organized around the following three types:
 
 ```julia
-Grid(axes::AbstractVector...)          # or Grid((v1, v2, ...)); Cartesian, strictly increasing axes
-    .axes::NTuple{D,Vector{T}}   .mesh_id::UInt64    # fresh id per construction, survives copy
+Grid{D,T}(axes::NTuple{D,Vector{T}}) # a D-dimensional grid
 
-Discretization(axes::AbstractVector...)        # shorthand for Dict(:init => Grid(axes))
-Discretization(levels::AbstractDict)           # :Symbol => Grid; all levels share one physical box
-    .levels::Dict{Symbol,Grid{D,T}}
+Discretization{D,T} # a dictionnary of named grids
 
-Field(d::Discretization, data::AbstractDict)   # :Symbol => dense Array; retained, not copied
-    .discretization   .data::Dict{Symbol,Array{T,N}}
+Field{T,N,D} # N-dimensional nodal values on a discretization.
 ```
 Schematically, those are nested structures.
 
@@ -72,6 +68,19 @@ end
 ```
 
 Examples of programs can be found in the [examples](https://www.ljll.fr/~cresson/) section of the documentation.
+
+### Figure-generation script
+
+[`assets/hollywoodMakeUp.py`](assets/hollywoodMakeUp.py) is a standalone SVG renderer for 2D Cartesian fields, not part of the Julia package. Run `python3 assets/hollywoodMakeUp.py --demo -o field.svg` for an analytic transported-circle example, not a numerical WENO5 result. By default the script reconstructs the contour itself rather than calling `EvolvingDomains.cut`.
+
+To animate your own simulation from Julia, include [`assets/hollywoodMakeUp.jl`](assets/hollywoodMakeUp.jl) from the repository root. It uses Python 3.9+ on `PATH` (`python3`, standard library only).
+
+```julia
+include("assets/hollywoodMakeUp.jl")
+frames = [hollywoodFrame(geometry)]
+# During the simulation, save snapshots with push!(frames, hollywoodFrame(geometry)).
+hollywoodAnimate(frames, "evolution.svg"; theme=:light, fps=25)
+```
 
 ### Working with LLMs coding agents
 
