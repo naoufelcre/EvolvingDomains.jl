@@ -15,7 +15,7 @@ Its design aim for minimality and composability in the following sense:
 Let $d=2$ or $3$ and $\mathcal{O} \subset \mathbb{R}^d$. Our aim is to solve problems of the form
 
 $$\begin{align}
-	\frac{d}{d\,t}S(t) = \mathcal{G}(t,S(t)),
+	\frac{d}{dt}S(t) = \mathcal{G}(t,S(t)),
 \end{align}$$
 
 where for all $t$ in $[0,T]$: $S(t) = (\Omega(t),s(t))$ with $\Omega(t) \subset \mathcal{O}$ is the **evolving domain** and $s(t,\mathbf{x}) \in \mathcal{B}(\Omega(t))$ is a **state function**. We assume that $\Omega(t)$ can be described as the sub-zero level-set of a function $\phi:\mathcal{O}\to \mathbb{R}$ : $\Omega(t) = \{ \mathbf{x} \in \mathcal{O}, \phi(t,\mathbf{x}) < 0 \}$.
@@ -86,11 +86,11 @@ https://doi.org/10.48550/arXiv.2609.19969). Broader coverage of harnesses-model 
 
 Interfaces with the following libraries were tested: 
 
--[`FiniteDiffWENO5.jl`](https://github.com/JuliaGeodynamics/FiniteDiffWENO5.jl): For transport primitives.
--[`Trixi.jl`](https://trixi-framework.org): For transport primitives.
--[`Ferrite.jl`](https://ferrite-fem.github.io/Ferrite.jl/stable/): computing rates from config
--[`Gridap.jl`](https://gridap.github.io/Gridap.jl/stable/): computing rates from config
--[FreeFem++](https://freefem.org): computing rates from config
+- [`FiniteDiffWENO5.jl`](https://github.com/JuliaGeodynamics/FiniteDiffWENO5.jl): For transport primitives.
+- [`Trixi.jl`](https://trixi-framework.org): For transport primitives.
+- [`Ferrite.jl`](https://ferrite-fem.github.io/Ferrite.jl/stable/): computing rates from config
+- [`Gridap.jl`](https://gridap.github.io/Gridap.jl/stable/): computing rates from config
+- [FreeFem++](https://freefem.org): computing rates from config
 
 See the [examples](https://www.ljll.fr/~cresson/) section of the documentation.
 
