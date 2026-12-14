@@ -1,4 +1,4 @@
-![EvolvingDomains concept](concept.svg)
+![EvolvingDomains concept](assets/logo.svg)
 
 # EvolvingDomains
 
@@ -36,6 +36,8 @@ Field(d::Discretization, data::AbstractDict)   # :Symbol => dense Array; retaine
     .discretization   .data::Dict{Symbol,Array{T,N}}
 ```
 Schematically, those are nested structures.
+
+![discretization](assets/typesDark.gif)
 
 ### Typical structure of a program
 
