@@ -75,7 +75,7 @@ We think verifiability of LLMs generated code is critical. To this end we provid
 
 - [`skills/evolvingdomains/SKILL.md`](skills/evolvingdomains/SKILL.md) Is a general purpose overview of the library.
 
-- [Workflow skill](skills/evolvingdomains-workflow/SKILL.md) is more specialized: it guides agents through formulation, primitive selection, assembly, verification, and validation without taking on solver development. (Many agents tends to try build a solver from scratch behind your back from our experience).
+- [`skills/evolvingdomains-workflow/SKILL.md`](skills/evolvingdomains-workflow/SKILL.md) is more specialized: it guides agents through formulation, primitive selection, assembly, verification, and validation without taking on solver development. (Many agents tends to try build a solver from scratch behind your back from our experience).
 
 The skills were tested using agents running in the [Pi coding agent](https://pi.dev) running [Deepseek V4.1-1017 flash](
 https://doi.org/10.48550/arXiv.2609.19969). Broader coverage of harnesses-model would be needed and any feedback in that direction would be greatly appreciated !
