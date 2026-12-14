@@ -1,3 +1,5 @@
+![EvolvingDomains concept](concept.svg)
+
 # EvolvingDomains
 
 Julia library for composable and minimal orchestration of simulation components for writing evolving domain problems.
@@ -18,7 +20,7 @@ $
 
 where for all $t$ in $[0,T]$: $S(t) = (\Omega(t),s(t))$ with $\Omega(t) \subset \mathcal{O}$ is the **evolving domain** and $s(t,\mathbf{x}) \in \mathcal{B}(\Omega(t))$ is a **state function**. We assume that $\Omega(t)$ can be described as the sub-zero level-set of a function $\phi:\mathcal{O}\to \mathbb{R}$ : $\Omega(t) = \{ \mathbf{x} \in \mathcal{O}, \phi(t,\mathbf{x}) < 0 \}$.
 
-### API overview
+### Basic types
 
 The library is organized around the following three types:
 
@@ -66,30 +68,32 @@ while config.time < final_time
     config = update(config; geometry, state, time = config.time + dt)
 end
 ```
-In particular, we think verifiability of LLMs generated code is critical. To this end we provide an [Agent Skill](https://agentskills.io/home) in [`skills/evolvingdomains/SKILL.md`](skills/evolvingdomains/SKILL.md) for guiding LLMs toward this program structure and making their output checkable. The skill was tested using agents running in the [Pi coding agent](https://pi.dev) running [Deepseek V4.1-1017 flash](
+
+### Working with LLMs coding agents
+
+We think verifiability of LLMs generated code is critical. To this end we provide two [Agent Skill](https://agentskills.io/home) for guiding LLMs toward this program structure and making their output checkable. 
+
+- [`skills/evolvingdomains/SKILL.md`](skills/evolvingdomains/SKILL.md) Is a general purpose overview of the library.
+
+- [Workflow skill](skills/evolvingdomains-workflow/SKILL.md) is more specialized: it guides agents through formulation, primitive selection, assembly, verification, and validation without taking on solver development. (Many agents tends to try build a solver from scratch behind your back from our experience).
+
+The skills were tested using agents running in the [Pi coding agent](https://pi.dev) running [Deepseek V4.1-1017 flash](
 https://doi.org/10.48550/arXiv.2609.19969). Broader coverage of harnesses-model would be needed and any feedback in that direction would be greatly appreciated !
-
-The library exposes functions to handle some of those operations:
-
-### Velocity from rates. 
-
-### Eulerian transport.
-
-### Lagrangian transport.
-
-### Configuration update.
-
-----------------------
 
 ## Composable 
 
 Interfaces with the following libraries were tested: 
 
-Trixi: for eulerianTransport and lagrangianTransport
-Ferrite: for FEM solving
-Gridap ecosystem: for FEM solving
-FreeFem++: for FEM solving
+[`FiniteDiffWENO5.jl`](https://github.com/JuliaGeodynamics/FiniteDiffWENO5.jl): For transport primitives.
+[`Trixi.jl`](https://trixi-framework.org): For transport primitives.
+[`Ferrite.jl`](https://ferrite-fem.github.io/Ferrite.jl/stable/): computing rates from config
+[`Gridap.jl`](https://gridap.github.io/Gridap.jl/stable/): computing rates from config
+[FreeFem++](https://freefem.org): computing rates from config
 
-## Examples
+## Documentation
+
+
+
+## Related works
 
 

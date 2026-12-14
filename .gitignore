@@ -2,3 +2,8 @@ Manifest.toml
 output/
 /deps/build/
 /deps/usr/
+
+# Static documentation build products
+/node_modules/
+/_site/
+/website/_data/api.json
